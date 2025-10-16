@@ -114,6 +114,23 @@ The HTML report is automatically generated after test execution and can be found
 
 ## ✍️ Writing Tests
 
+### Available Test Scenarios
+
+**Scenario 1: User Registration**
+```bash
+npm run test:scenario1
+```
+
+**Scenario 2: Product Search**
+```bash
+npm run test:scenario2
+```
+
+**Scenario 3: Shopping Cart**
+```bash
+npm run test:scenario3
+```
+
 ### Basic Test Structure
 ```javascript
 import { test, expect } from '@playwright/test';
@@ -124,15 +141,15 @@ test('example test', async ({ page }) => {
 });
 ```
 
-### Using Page Object Model
+### Using Page Object Model with CSV Data
 ```javascript
 import { test } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
+import { ProductsPage } from '../pages/products-page';
+import { DataHelper } from '../utils/data-helper';
 
-test('login test', async ({ page }) => {
-  const loginPage = new LoginPage(page);
-  await loginPage.navigate();
-  await loginPage.login('username', 'password');
+test('parameterized test', async ({ page }) => {
+  const testData = DataHelper.readCSV('./data/product-search-data.csv');
+  // Use testData for parameterized testing
 });
 ```
 
