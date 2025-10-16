@@ -1,0 +1,120 @@
+# Test Execution Instructions
+
+## Prerequisites
+1. Node.js (version 18 or higher)
+2. npm package manager
+3. Git for version control
+
+## Installation Steps
+1. Clone the repository
+2. Navigate to project directory
+3. Run `npm install`
+4. Run `npx playwright install` to install browsers
+
+## Project Structure
+```
+Final_BS0432/
+├── tests/                          # Test specification files
+│   ├── user-registration.spec.ts   # Main registration test (all browsers)
+│   └── user-registration-chrome.spec.ts # Chrome-specific test
+├── pages/                          # Page Object Model classes
+│   ├── home-page.ts
+│   ├── signup-login-page.ts
+│   ├── account-information-page.ts
+│   ├── account-created-page.ts
+│   └── dashboard-page.ts
+├── utils/                          # Helper utilities
+│   ├── data-helper.ts              # CSV data handling
+│   └── common-helpers.ts           # Common functions
+├── config/                         # Environment configurations
+│   ├── test.config.ts
+│   ├── staging.config.ts
+│   └── production.config.ts
+├── fixtures/                       # Test fixtures
+│   ├── environment.ts
+│   └── test-fixtures.ts
+├── data/                          # Test data files
+│   └── testdata.csv               # CSV test data
+├── playwright.config.ts           # Main Playwright configuration
+├── tsconfig.json                  # TypeScript configuration
+└── package.json                   # Dependencies and scripts
+```
+
+## Running Tests
+
+### All Tests (All Browsers)
+```bash
+npm run test
+```
+
+### Specific Browser
+```bash
+npm run test:chromium
+npm run test:firefox  
+npm run test:webkit
+```
+
+### Headed Mode (With Browser UI)
+```bash
+npm run test:headed
+```
+
+### Debug Mode
+```bash
+npm run test:debug
+```
+
+### UI Mode
+```bash
+npm run test:ui
+```
+
+### Specific Test File
+```bash
+npx playwright test tests/user-registration.spec.ts
+```
+
+## Test Reports
+```bash
+npm run report
+```
+
+## Environment Configuration
+Create a `.env` file based on `.env.example` for custom configurations:
+- BASE_URL
+- ENVIRONMENT
+- USER_EMAIL
+- USER_PASSWORD
+
+## Test Data
+- CSV files in `data/` directory contain test data
+- Random email generation for unique test runs
+- Configurable user information
+
+## Features Implemented
+✅ TypeScript with Playwright framework
+✅ Page Object Model design pattern  
+✅ Multiple browser support (Chrome, Firefox, Safari)
+✅ CSV data-driven testing
+✅ Environment-specific configurations
+✅ Random test data generation
+✅ Screenshot and video capture on failure
+✅ HTML and JSON reporting
+✅ Independent test design
+✅ Utility functions for common operations
+✅ Proper error handling and timeouts
+
+## Test Scenario Coverage
+1. **User Registration Flow**:
+   - Home page navigation and verification
+   - Signup/Login page navigation
+   - User information form completion
+   - Address details completion
+   - Account creation confirmation
+   - Login verification
+
+## Troubleshooting
+- If tests timeout, check network connectivity
+- For browser installation issues: `npx playwright install --force`
+- For dependency issues: `npm ci`
+- Use debug mode for step-by-step execution
