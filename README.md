@@ -126,6 +126,11 @@ npm run test:scenario1
 npm run test:scenario2
 ```
 
+**Scenario 3: Shopping Cart**
+```bash
+npm run test:scenario3
+```
+
 ### Basic Test Structure
 ```javascript
 import { test, expect } from '@playwright/test';

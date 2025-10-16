@@ -18,7 +18,9 @@ Final_BS0432/
 │   ├── user-registration.spec.ts   # Registration test (all browsers)
 │   ├── user-registration-chrome.spec.ts # Chrome-specific registration
 │   ├── product-search.spec.ts      # Product search test (all browsers) 
-│   └── product-search-single.spec.ts # Chrome-specific product search
+│   ├── product-search-single.spec.ts # Chrome-specific product search
+│   ├── shopping-cart.spec.ts       # Shopping cart test (all browsers)
+│   └── shopping-cart-simple.spec.ts # Chrome-specific shopping cart
 ├── pages/                          # Page Object Model classes
 │   ├── home-page.ts
 │   ├── signup-login-page.ts
@@ -26,7 +28,11 @@ Final_BS0432/
 │   ├── account-created-page.ts
 │   ├── dashboard-page.ts
 │   ├── products-page.ts
-│   └── product-details-page.ts
+│   ├── product-details-page.ts
+│   ├── login-page.ts
+│   ├── cart-page.ts
+│   ├── checkout-page.ts
+│   └── payment-page.ts
 ├── utils/                          # Helper utilities
 │   ├── data-helper.ts              # CSV data handling
 │   └── common-helpers.ts           # Common functions
@@ -39,7 +45,9 @@ Final_BS0432/
 │   └── test-fixtures.ts
 ├── data/                          # Test data files
 │   ├── testdata.csv               # User registration CSV data
-│   └── product-search-data.csv    # Product search CSV data
+│   ├── product-search-data.csv    # Product search CSV data
+│   ├── login-credentials.csv      # Login credentials
+│   └── payment-details.csv        # Payment information
 ├── playwright.config.ts           # Main Playwright configuration
 ├── tsconfig.json                  # TypeScript configuration
 └── package.json                   # Dependencies and scripts
@@ -84,9 +92,14 @@ npm run test:scenario1
 npm run test:products
 npm run test:scenario2
 
+# Shopping Cart Tests (Scenario 3)
+npm run test:cart
+npm run test:scenario3
+
 # Individual test files
 npx playwright test tests/user-registration.spec.ts
 npx playwright test tests/product-search.spec.ts
+npx playwright test tests/shopping-cart.spec.ts
 ```
 
 ## Test Reports
@@ -135,6 +148,14 @@ Create a `.env` file based on `.env.example` for custom configurations:
    - Product details verification
    - Title and price validation
    - Parameterized testing with CSV data
+
+3. **Shopping Cart Flow (Scenario 3)**:
+   - User login with existing credentials
+   - Product search and navigation
+   - Add to cart functionality
+   - Cart management and checkout
+   - Payment processing
+   - Order confirmation and invoice download
 
 ## Troubleshooting
 - If tests timeout, check network connectivity
