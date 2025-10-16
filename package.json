@@ -11,9 +11,18 @@
     "test:chromium": "npx playwright test --project=chromium",
     "test:firefox": "npx playwright test --project=firefox",
     "test:webkit": "npx playwright test --project=webkit",
+    "test:registration": "npx playwright test tests/user-registration.spec.ts",
+    "test:products": "npx playwright test tests/product-search.spec.ts",
+    "test:scenario1": "npx playwright test tests/user-registration-chrome.spec.ts --project=chromium",
+    "test:scenario2": "npx playwright test tests/product-search-single.spec.ts --project=chromium",
     "report": "npx playwright show-report"
   },
-  "keywords": ["playwright", "typescript", "automation", "testing"],
+  "keywords": [
+    "playwright",
+    "typescript",
+    "automation",
+    "testing"
+  ],
   "author": "",
   "license": "ISC",
   "devDependencies": {

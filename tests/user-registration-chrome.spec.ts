@@ -8,47 +8,47 @@ import { DataHelper } from '../utils/data-helper';
 import { CommonHelpers } from '../utils/common-helpers';
 
 test.describe('User Registration Tests - Chrome Only', () => {
-  test('User Registration Test - Complete Flow', async ({ page }) => {
-    test.setTimeout(120000);
-    
-    const testData = DataHelper.readCSV('./data/testdata.csv')[0];
-    const uniqueEmail = DataHelper.generateRandomEmail();
-    const uniqueName = `TestUser${DataHelper.generateRandomString(4)}`;
+    test('User Registration Test - Complete Flow', async ({ page }) => {
+        test.setTimeout(120000);
 
-    const homePage = new HomePage(page);
-    const signupLoginPage = new SignupLoginPage(page);
-    const accountInformationPage = new AccountInformationPage(page);
-    const accountCreatedPage = new AccountCreatedPage(page);
-    const dashboardPage = new DashboardPage(page);
+        const testData = DataHelper.readCSV('./data/testdata.csv')[0];
+        const uniqueEmail = DataHelper.generateRandomEmail();
+        const uniqueName = `TestUser${DataHelper.generateRandomString(4)}`;
 
-    console.log(`Starting test with email: ${uniqueEmail} and name: ${uniqueName}`);
+        const homePage = new HomePage(page);
+        const signupLoginPage = new SignupLoginPage(page);
+        const accountInformationPage = new AccountInformationPage(page);
+        const accountCreatedPage = new AccountCreatedPage(page);
+        const dashboardPage = new DashboardPage(page);
 
-    await homePage.navigate();
-    await homePage.verifyHomePageVisible();
+        console.log(`Starting test with email: ${uniqueEmail} and name: ${uniqueName}`);
 
-    await homePage.clickSignupLogin();
-    await signupLoginPage.verifyNewUserSignupVisible();
+        await homePage.navigate();
+        await homePage.verifyHomePageVisible();
 
-    await signupLoginPage.fillSignupForm(uniqueName, uniqueEmail);
-    await signupLoginPage.clickSignupButton();
+        await homePage.clickSignupLogin();
+        await signupLoginPage.verifyNewUserSignupVisible();
 
-    await accountInformationPage.selectTitle(testData.title);
-    await accountInformationPage.fillPassword(testData.password);
+        await signupLoginPage.fillSignupForm(uniqueName, uniqueEmail);
+        await signupLoginPage.clickSignupButton();
 
-    const dateOfBirth = await CommonHelpers.getCurrentDate();
-    await accountInformationPage.selectDateOfBirth(dateOfBirth.day, dateOfBirth.month, dateOfBirth.year);
+        await accountInformationPage.selectTitle(testData.title);
+        await accountInformationPage.fillPassword(testData.password);
 
-    await accountInformationPage.selectNewsletterAndOffers();
+        const dateOfBirth = await CommonHelpers.getCurrentDate();
+        await accountInformationPage.selectDateOfBirth(dateOfBirth.day, dateOfBirth.month, dateOfBirth.year);
 
-    await accountInformationPage.fillAddressDetails(testData);
+        await accountInformationPage.selectNewsletterAndOffers();
 
-    await accountInformationPage.clickCreateAccount();
+        await accountInformationPage.fillAddressDetails(testData);
 
-    await accountCreatedPage.verifyAccountCreated();
-    await accountCreatedPage.clickContinue();
+        await accountInformationPage.clickCreateAccount();
 
-    await dashboardPage.verifyLoggedInUser(uniqueName);
+        await accountCreatedPage.verifyAccountCreated();
+        await accountCreatedPage.clickContinue();
 
-    console.log('Test completed successfully');
-  });
+        await dashboardPage.verifyLoggedInUser(uniqueName);
+
+        console.log('Test completed successfully');
+    });
 });

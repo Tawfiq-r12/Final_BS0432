@@ -15,14 +15,18 @@
 ```
 Final_BS0432/
 ├── tests/                          # Test specification files
-│   ├── user-registration.spec.ts   # Main registration test (all browsers)
-│   └── user-registration-chrome.spec.ts # Chrome-specific test
+│   ├── user-registration.spec.ts   # Registration test (all browsers)
+│   ├── user-registration-chrome.spec.ts # Chrome-specific registration
+│   ├── product-search.spec.ts      # Product search test (all browsers) 
+│   └── product-search-single.spec.ts # Chrome-specific product search
 ├── pages/                          # Page Object Model classes
 │   ├── home-page.ts
 │   ├── signup-login-page.ts
 │   ├── account-information-page.ts
 │   ├── account-created-page.ts
-│   └── dashboard-page.ts
+│   ├── dashboard-page.ts
+│   ├── products-page.ts
+│   └── product-details-page.ts
 ├── utils/                          # Helper utilities
 │   ├── data-helper.ts              # CSV data handling
 │   └── common-helpers.ts           # Common functions
@@ -34,7 +38,8 @@ Final_BS0432/
 │   ├── environment.ts
 │   └── test-fixtures.ts
 ├── data/                          # Test data files
-│   └── testdata.csv               # CSV test data
+│   ├── testdata.csv               # User registration CSV data
+│   └── product-search-data.csv    # Product search CSV data
 ├── playwright.config.ts           # Main Playwright configuration
 ├── tsconfig.json                  # TypeScript configuration
 └── package.json                   # Dependencies and scripts
@@ -69,9 +74,19 @@ npm run test:debug
 npm run test:ui
 ```
 
-### Specific Test File
+### Specific Test Files
 ```bash
+# User Registration Tests (Scenario 1)
+npm run test:registration
+npm run test:scenario1
+
+# Product Search Tests (Scenario 2)  
+npm run test:products
+npm run test:scenario2
+
+# Individual test files
 npx playwright test tests/user-registration.spec.ts
+npx playwright test tests/product-search.spec.ts
 ```
 
 ## Test Reports
@@ -105,13 +120,21 @@ Create a `.env` file based on `.env.example` for custom configurations:
 ✅ Proper error handling and timeouts
 
 ## Test Scenario Coverage
-1. **User Registration Flow**:
+1. **User Registration Flow (Scenario 1)**:
    - Home page navigation and verification
    - Signup/Login page navigation
    - User information form completion
    - Address details completion
    - Account creation confirmation
    - Login verification
+
+2. **Product Search Flow (Scenario 2)**:
+   - Home page navigation and verification
+   - Products page navigation
+   - Product search functionality
+   - Product details verification
+   - Title and price validation
+   - Parameterized testing with CSV data
 
 ## Troubleshooting
 - If tests timeout, check network connectivity
